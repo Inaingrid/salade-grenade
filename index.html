@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recette : Salade concombre, feta et grenade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Salade fraîche concombre, feta et grenade</h1>
+    <p class="subtitle">Préparation : 15 min • Portions : <span id="portions">2</span></p>
+
+    <div class="controls">
+      <button id="btn-moins" type="button" aria-label="Diminuer les portions">-</button>
+      <button id="btn-plus" type="button" aria-label="Augmenter les portions">+</button>
+    </div>
+
+    <section class="timer-box">
+      <span class="timer-label">Minuterie (15 min) :</span>
+      <span id="timer-display" class="timer-display">15:00</span>
+      <div class="timer-actions">
+        <button id="timer-start" type="button">Démarrer</button>
+        <button id="timer-pause" type="button" class="btn-secondary">Pause</button>
+        <button id="timer-reset" type="button" class="btn-secondary">Réinitialiser</button>
+      </div>
+    </section>
+
+    <h2>Ingrédients</h2>
+    <ul id="liste-ingredients"></ul>
+
+    <h2>Préparation</h2>
+    <ul class="liste-etapes">
+      <li>
+        <label>
+          <input type="checkbox" class="etape-check" />
+          <span>Lavez le concombre et coupez-le en demi-rondelles ou en dés.</span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" class="etape-check" />
+          <span>Égrenez la grenade pour récupérer les graines fraîches.</span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" class="etape-check" />
+          <span>Émiettez la feta et ciselez quelques feuilles de menthe fraîche.</span>
+        </label>
+      </li>
+      <li>
+        <label>
+          <input type="checkbox" class="etape-check" />
+          <span>Mélangez le tout dans un saladier, arrosez d'huile d'olive et de jus de citron, salez et poivrez.</span>
+        </label>
+      </li>
+    </ul>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
