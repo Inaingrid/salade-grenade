@@ -1,4 +1,3 @@
-
 // --- Clés de stockage localStorage ---
 const CLE_PORTIONS = "salade_grenade_portions";
 const CLE_ETAPES = "salade_grenade_etapes";
@@ -33,13 +32,23 @@ let portions =
     ? portionsSauvegardees
     : 2;
 
+// Dessins des ingrédients (petits SVG, aucune image à héberger)
+const ICONES = {
+  concombre: `<svg viewBox="0 0 32 32" aria-hidden="true"><g transform="rotate(-35 16 16)"><rect x="2" y="10.5" width="28" height="11" rx="5.5" fill="#4a9b3c"/><rect x="5" y="13" width="22" height="2.4" rx="1.2" fill="#7fc766"/><circle cx="9" cy="18.5" r="0.9" fill="#2f6f27"/><circle cx="15" cy="19" r="0.9" fill="#2f6f27"/><circle cx="21" cy="18.5" r="0.9" fill="#2f6f27"/></g></svg>`,
+  grenade: `<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#c4213a"><circle cx="12" cy="12" r="5"/><circle cx="21" cy="13" r="5"/><circle cx="16" cy="20" r="5"/><circle cx="8" cy="21" r="4"/><circle cx="24" cy="22" r="4"/></g><g fill="#ffffff" opacity="0.45"><circle cx="10.5" cy="10.5" r="1.4"/><circle cx="19.5" cy="11.5" r="1.4"/><circle cx="14.5" cy="18.5" r="1.4"/></g></svg>`,
+  feta: `<svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#d9c27a" stroke-width="1.2" stroke-linejoin="round"><path d="M4 12 L16 6 L28 12 L16 18 Z" fill="#fffbe6"/><path d="M4 12 L16 18 V27 L4 21 Z" fill="#f7eec0"/><path d="M28 12 L16 18 V27 L28 21 Z" fill="#efe3a8"/></g><g fill="#d9c27a"><circle cx="8" cy="18" r="1.1"/><circle cx="12" cy="22" r="1"/><circle cx="21" cy="21" r="1.1"/><circle cx="24" cy="18" r="0.9"/></g></svg>`,
+  menthe: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29 V14" stroke="#3b7d2c" stroke-width="1.6" stroke-linecap="round"/><ellipse cx="16" cy="9" rx="4.2" ry="6.5" fill="#4fa23a"/><ellipse cx="9.5" cy="18" rx="4" ry="6" transform="rotate(-50 9.5 18)" fill="#5db547"/><ellipse cx="22.5" cy="18" rx="4" ry="6" transform="rotate(50 22.5 18)" fill="#5db547"/><path d="M16 4.5 V14" stroke="#2f6f27" stroke-width="0.8" opacity="0.6"/></svg>`,
+  olive: `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19 10 Q21 6 25 5" stroke="#5b6b1f" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="26.5" cy="5.5" rx="3.6" ry="1.9" transform="rotate(-20 26.5 5.5)" fill="#6aa84f"/><ellipse cx="14" cy="19" rx="8.5" ry="10.5" transform="rotate(25 14 19)" fill="#7a8f2a"/><ellipse cx="11" cy="16" rx="2" ry="3.5" transform="rotate(25 11 16)" fill="#a3b84a" opacity="0.7"/></svg>`,
+  citron: `<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#f4c430"/><circle cx="16" cy="16" r="10.5" fill="#fff3a8"/><g stroke="#f4c430" stroke-width="1.2" stroke-linecap="round"><line x1="16" y1="16" x2="16" y2="6.5"/><line x1="16" y1="16" x2="24.2" y2="11.25"/><line x1="16" y1="16" x2="24.2" y2="20.75"/><line x1="16" y1="16" x2="16" y2="25.5"/><line x1="16" y1="16" x2="7.8" y2="20.75"/><line x1="16" y1="16" x2="7.8" y2="11.25"/></g><circle cx="16" cy="16" r="1.4" fill="#f4c430"/></svg>`
+};
+
 const ingredientsBase = [
-  { nom: "Concombre", quantite: 1, unite: "" },
-  { nom: "Graines de grenade", quantite: 80, unite: "g" },
-  { nom: "Feta", quantite: 100, unite: "g" },
-  { nom: "Feuilles de menthe fraîche", quantite: 6, unite: "" },
-  { nom: "Huile d'olive", quantite: 2, unite: "c. à soupe" },
-  { nom: "Jus de citron", quantite: 1, unite: "c. à soupe" }
+  { nom: "Concombre", quantite: 1, unite: "", icone: ICONES.concombre },
+  { nom: "Graines de grenade", quantite: 80, unite: "g", icone: ICONES.grenade },
+  { nom: "Feta", quantite: 100, unite: "g", icone: ICONES.feta },
+  { nom: "Feuilles de menthe fraîche", quantite: 6, unite: "", icone: ICONES.menthe },
+  { nom: "Huile d'olive", quantite: 2, unite: "c. à soupe", icone: ICONES.olive },
+  { nom: "Jus de citron", quantite: 1, unite: "c. à soupe", icone: ICONES.citron }
 ];
 
 const spanPortions = document.getElementById("portions");
@@ -62,7 +71,12 @@ function afficherRecette() {
       maximumFractionDigits: 1
     });
     const espaceUnite = item.unite ? ` ${item.unite}` : "";
-    li.textContent = `${total}${espaceUnite} — ${item.nom}`;
+    const icone = document.createElement("span");
+    icone.className = "icone-ingredient";
+    icone.innerHTML = item.icone; // SVG défini dans ce fichier, pas de contenu externe
+    const texte = document.createElement("span");
+    texte.textContent = `${total}${espaceUnite} — ${item.nom}`;
+    li.append(icone, texte);
     ulIngredients.appendChild(li);
   });
 
