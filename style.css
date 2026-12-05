@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
   font-family: system-ui, -apple-system, sans-serif;
@@ -50,6 +51,24 @@ button {
 
 button:hover {
   background: #8c102d;
+}
+
+button:focus-visible {
+  outline: 3px solid #f3a3b6;
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+button:disabled:hover {
+  background: #b0173b;
 }
 
 .btn-secondary {
@@ -117,5 +136,16 @@ button:hover {
 
 .liste-etapes label.terminee span {
   text-decoration: line-through;
-  color: #888;
+  color: #666;
+}
+
+.btn-alarme {
+  flex: 1 1 100%;
+  height: 46px;
+  background: #222;
+  font-weight: 700;
+}
+
+.btn-alarme:hover {
+  background: #000;
 }
