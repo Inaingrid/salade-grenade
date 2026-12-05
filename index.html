@@ -11,7 +11,7 @@
   <main class="card">
     <h1>Salade fraîche concombre, feta et grenade</h1>
     <p>Recette fraîche et croquante de salade au concombre, à la feta et à la grenade</p>
-    <p class="subtitle">Préparation : 15 min • Portions : <span id="portions">2</span></p>
+    <p class="subtitle">Préparation : 15 min • Portions : <span id="portions" aria-live="polite">2</span></p>
 
     <div class="controls">
       <button id="btn-moins" type="button" aria-label="Diminuer les portions">-</button>
@@ -26,13 +26,14 @@
         <button id="timer-pause" type="button" class="btn-secondary">Pause</button>
         <button id="timer-reset" type="button" class="btn-secondary">Réinitialiser</button>
       </div>
+      <button id="alarme-stop" type="button" class="btn-alarme" hidden>Arrêter l'alarme</button>
     </section>
 
     <h2>Ingrédients</h2>
     <ul id="liste-ingredients"></ul>
 
     <h2>Préparation</h2>
-    <ul class="liste-etapes">
+    <ol class="liste-etapes">
       <li>
         <label>
           <input type="checkbox" class="etape-check" />
@@ -57,7 +58,7 @@
           <span>Mélangez le tout dans un saladier, arrosez d'huile d'olive et de jus de citron, salez et poivrez.</span>
         </label>
       </li>
-    </ul>
+    </ol>
   </main>
 
   <script src="script.js"></script>
